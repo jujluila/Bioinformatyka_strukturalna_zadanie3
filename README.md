@@ -44,7 +44,7 @@ Porównanie odbudowanej struktury (`430d_rec.pdb`) nałożonej na oryginał z ba
 
 ![Nałożenie struktur 430d i 430d_rec](zd_zad3_biostruct.jpeg)
 
-* **Odczytana wartość RMSD:** `TUTAJ_WPISZ_WARTOSC_RMSD` Å
+* **Odczytana wartość RMSD:** `0,49` Å
 
 **Dlaczego RMSD jest większe od 0.0?**
 Odbudowana struktura nie pokrywa się idealnie z oryginałem, ponieważ do jej odtworzenia użyliśmy czterech „sztywnych” szablonów (po jednym wzorcu dla A, C, G i U). Każdy taki szablon ma z góry ustalone kąty i długości wiązań. W prawdziwej cząsteczce RNA atomy nie są aż tak sztywne, poszczególne nukleotydy lekko się wyginają i dopasowują do otoczenia (zwłaszcza pierścień cukrowy i grupa fosforanowa). Przez to, że dopasowujemy cały szablon tylko po 5 punktach, reszta atomów trafia w minimalnie inne miejsce niż w oryginalnej strukturze.
