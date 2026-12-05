@@ -42,7 +42,7 @@ python cg_to_all.py 430d_cg.pdb 430d_rec.pdb
 
 Porównanie odbudowanej struktury (`430d_rec.pdb`) nałożonej na oryginał z bazy PDB (`430d.pdb`):
 
-![Nałożenie struktur 430d i 430d_rec](TUTAJ_WPISZ_NAZWE_PLIKU_ZE_SCREENEM.png)
+![Nałożenie struktur 430d i 430d_rec](zd_zad3_biostruct.jpeg)
 
 * **Odczytana wartość RMSD:** `TUTAJ_WPISZ_WARTOSC_RMSD` Å
 
