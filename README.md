@@ -24,8 +24,6 @@ W katalogu ze skryptami musi znajdować się folder `templates` z plikami wzorco
 * Dane wejściowe: `430d.pdb`
 * Oczekiwany wynik: `430d_cg.pdb`
 ```bash
-python all_to_cg.py --input 430d.pdb --output 430d_cg.pdb
-# lub wariant pozycyjny:
 python all_to_cg.py 430d.pdb 430d_cg.pdb
 ```
 
@@ -33,8 +31,6 @@ python all_to_cg.py 430d.pdb 430d_cg.pdb
 * Dane wejściowe: `430d_cg.pdb`
 * Oczekiwany wynik: `430d_rec.pdb`
 ```bash
-python cg_to_all.py --input 430d_cg.pdb --output 430d_rec.pdb
-# lub wariant pozycyjny:
 python cg_to_all.py 430d_cg.pdb 430d_rec.pdb
 ```
 
