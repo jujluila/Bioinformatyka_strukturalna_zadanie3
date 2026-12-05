@@ -1,7 +1,25 @@
 # Bioinformatyka_strukturalna_zadanie3
 
 
+## Zadanie 1 – Mapa kontaktów
 
+## Opis
+Zadanie składa się ze skyptu operującego na strukturze białka 4YWO (`4YWO.pdb`):
+* `zad1_mapa_kontaktow.py` - wczytuje strukturę z pliku PDB, wyodrębnia atomy węgla alfa nalezące do standardowych reszt aminokwasowych (z pominięciem cząsteczek wody i ligandów), oblicza macierz odległości Euklidesowych między nimi, wyznacza mapę kontaktów dla progu odcięga równego 8.0 oraz generuje wykres punktowy będący wizualizacją mapy kontaktów. 
+
+## Instalacja i wymagania
+Do uruchomienia skryptu wymagany jest Python 3 oraz pakiety`biopython`, `numpy` i `matplotlib`:
+```bash
+pip install biopython numpy matplotlib
+```
+W katalogu ze skryptem musi znajdować się plik ze strukturą białka (np. 4YWO.pdb)
+
+## Przykład użycia
+* Dane wejściowe: `4YWO.pdb`
+* Oczekiwany wynik: `4YWO_mapa_kontaktow.png` oraz podsumowanie liczby atomów C-alfa i wykrytych kontaktów w terminalu.
+```bash
+python3 zad1_mapa_kontaktow.py 4YWO.pdb
+```
 
 
 ## Zadanie 3 – Reprezentacja gruboziarnista i odbudowa struktury RNA
