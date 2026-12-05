@@ -39,6 +39,22 @@ def oblicz_mape_kontaktow(macierz_odleglosci, prog = 8.0):
 
     return mapa_kontaktow
 
+def stworz_wykres(mapa_kontaktow, pdb_id):
+
+    y, x = np.where(mapa_kontaktow == 1)
+
+    plt.figure(figsize=(8, 8))
+
+    plt.scatter(x, y, s=4, color="blue")
+
+    plt.title(f"Mapa kontaktów dla struktury o id: {pdb_id}")
+    plt.xlabel("Indeks reszty aminokwasowej")
+    plt.ylabel("Indeks reszty aminokwasowej")
+
+    plt.tight_layout()
+    plt.savefig(f"{pdb_id}_mapa_kontaktow.png")
+    plt.show()
+
 def main():
 
     plik_pdb = sys.argv[1]
@@ -47,7 +63,7 @@ def main():
     pdb_parser = PDB.PDBParser()
     struktura = pdb_parser.get_structure(pdb_id, plik_pdb)
 
-    print(f"Wczytano strukture o identyfikatorze: {struktura.id} ")
+    print(f"Wczytano strukture o id: {struktura.id} ")
 
     ca = wyciagnij_ca(struktura)
     liczba_ca = len(ca)
@@ -56,6 +72,9 @@ def main():
     macierz_odleglosci = oblicz_macierz_odleglosci(ca)
     mapa_kontaktow = oblicz_mape_kontaktow(macierz_odleglosci)
     print(f"Liczba znalezionych kontaktow: {np.sum(mapa_kontaktow)}")
+
+    stworz_wykres(mapa_kontaktow, pdb_id)
+    print(f"Wygenerowano wykres w pliku: {pdb_id}_mapa_kontaktow.png")
 
 if __name__ == "__main__":
     main()
