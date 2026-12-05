@@ -7,24 +7,24 @@
 ## Zadanie 3 – Reprezentacja gruboziarnista i odbudowa struktury RNA
 
 ### Opis
-Zadanie składa się z dwóch skryptów operujących na strukturze RNA **430D** (`430d.pdb`):
+Zadanie składa się z dwóch skryptów operujących na strukturze RNA **430D** (`430D.pdb`):
 * `all_to_cg.py` – upraszcza strukturę pełnoatomową do modelu gruboziarnistego (zostawia tylko atomy `P`, `C4'` ze szkieletu oraz `N9, C2, C6` dla zasad A/G i `N1, C2, C4` dla zasad C/U).
-* `cg_to_all.py` – odbudowuje pełną strukturę atomową na podstawie pliku uproszczonego oraz czterech wzorcowych szablonów nukleotydów umieszczonych w folderze `templates/` (`A.pdb`, `C.pdb`, `G.pdb`, `U.pdb`).
+* `cg_to_all.py` – odbudowuje pełną strukturę atomową na podstawie pliku uproszczonego oraz czterech wzorcowych szablonów nukleotydów umieszczonych w tym samymvfolderze (`templatesA.pdb`, `templatesC.pdb`, `templatesG.pdb`, `templatesU.pdb`).
 
 ### Instalacja i wymagania
 Do uruchomienia skryptów wymagany jest Python 3 oraz pakiet `biopython`:
 ```bash
 pip install biopython
 ```
-W katalogu ze skryptami musi znajdować się folder `templates` z plikami wzorcowymi dla poszczególnych zasad (`A.pdb`, `C.pdb`, `G.pdb`, `U.pdb`).
+W katalogu ze skryptami muszą znajdować się pliki wzorcowe dla poszczególnych zasad (`templatesA.pdb`, `templatesC.pdb`, `templatesG.pdb`, `templatesU.pdb`).
 
 ### Przykłady użycia
 
 **1. Zamiana struktury pełnoatomowej na gruboziarnistą:**
-* Dane wejściowe: `430d.pdb`
+* Dane wejściowe: `430D.pdb`
 * Oczekiwany wynik: `430d_cg.pdb`
 ```bash
-python all_to_cg.py 430d.pdb 430d_cg.pdb
+python all_to_cg.py 430D.pdb 430d_cg.pdb
 ```
 
 **2. Odbudowa struktury pełnoatomowej z gruboziarnistej:**
@@ -36,7 +36,7 @@ python cg_to_all.py 430d_cg.pdb 430d_rec.pdb
 
 ### Wizualizacja i wynik RMSD
 
-Porównanie odbudowanej struktury (`430d_rec.pdb`) nałożonej na oryginał z bazy PDB (`430d.pdb`):
+Porównanie odbudowanej struktury (`430d_rec.pdb`) nałożonej na oryginał z bazy PDB (`430D.pdb`):
 
 ![Nałożenie struktur 430d i 430d_rec](zd_zad3_biostruct.jpeg)
 
