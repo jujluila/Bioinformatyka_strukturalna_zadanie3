@@ -3,6 +3,7 @@ from Bio.PDB import PDBParser
 import math
 from Bio.PDB.vectors import calc_dihedral
 from Bio.PDB.Polypeptide import is_aa
+import matplotlib.pyplot as plt
 
 folder = Path(__file__).resolve().parent
 pdb_file = folder / "4YWO.pdb"
@@ -69,3 +70,20 @@ print("Liczba obliczonych kątów:", len(phi_katy))
 
 for i in range(min(10,len(phi_katy))):
     print(f"Reszta {i + 1}: phi = {phi_katy[i]:.2f}, psi = {psi_katy[i]:.2f}")
+
+
+plt.figure(figsize=(8, 8))
+
+plt.scatter(phi_katy, psi_katy, s=10)
+
+plt.xlabel("Kąt phi (°)")
+plt.ylabel("Kąt psi (°)")
+
+plt.xlim(-180, 180)
+plt.ylim(-180, 180)
+
+plt.title("Wykres Ramachandrana dla białka 4YWO")
+
+plt.grid(True)
+
+plt.show()
