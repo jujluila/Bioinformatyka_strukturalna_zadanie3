@@ -4,8 +4,8 @@
 ## Zadanie 1 – Mapa kontaktów
 
 ## Opis
-Zadanie składa się ze skyptu operującego na strukturze białka 4YWO (`4YWO.pdb`):
-* `zad1_mapa_kontaktow.py` - wczytuje strukturę z pliku PDB, wyodrębnia atomy węgla alfa nalezące do standardowych reszt aminokwasowych (z pominięciem cząsteczek wody i ligandów), oblicza macierz odległości Euklidesowych między nimi, wyznacza mapę kontaktów dla progu odcięcia równego 8.0 oraz generuje wykres punktowy będący wizualizacją mapy kontaktów. 
+Zadanie składa się ze skryptu operującego na strukturze białka 4YWO (`4YWO.pdb`):
+* `zad1_mapa_kontaktow.py` - wczytuje strukturę z pliku PDB, wyodrębnia atomy węgla alfa należące do standardowych reszt aminokwasowych (z pominięciem cząsteczek wody i ligandów), oblicza macierz odległości Euklidesowych między nimi, wyznacza mapę kontaktów dla progu odcięcia równego 8.0 oraz generuje wykres punktowy będący wizualizacją mapy kontaktów. 
 
 ## Instalacja i wymagania
 Do uruchomienia skryptu wymagany jest Python 3 oraz pakiety`biopython`, `numpy` i `matplotlib`:
@@ -21,6 +21,17 @@ W katalogu ze skryptem musi znajdować się plik ze strukturą białka (np. `4YW
 python3 zad1_mapa_kontaktow.py 4YWO.pdb
 ```
 
+## Wizualizacja i interpretacja wyników
+Wygenerowana mapa kontaktów dla struktury `4YWO.pdb` (próg odcięcia 8.0 Å, 444 atomy C-alfa):
+![Mapa kontaktów 4YWO](zadanie1/4YWO_mapa_kontaktow.png)
+
+* Liczba wykrytych kontaktów: 5048
+
+**Co przedstawia wykres?**
+Mapa kontaktów jest macierzą binarną o wymiarach 444 x 444, gdzie punkt oznacza parę aminokwasów znajdujących się w przestrzeni w odległości nie większej niż 8.0 Å:
+* **Główna przekątna** odpowiada kontaktom reszt sąsiadujących ze sobą w sekwencji (wiązania peptydowe oraz lokalne elementy struktury drugorzędowej, takie jak alfa-helisy).
+* **Linie równoległe i prostopadłe do przekątnej** wskazują na obecność równoległych i antyrównoległych beta-harmonijek.
+* **Punkty oddalone od przekątnej** reprezentują kontakty dalekiego zasięgu pomiędzy resztami odległymi w sekwencji, które zbliżyły się do siebie w wyniku zwinięcia struktury trzeciorzędowej lub oddziaływań między łańcuchami kompleksu `4YWO`.
 
 
 ## Zadanie 3 – Reprezentacja gruboziarnista i odbudowa struktury RNA
