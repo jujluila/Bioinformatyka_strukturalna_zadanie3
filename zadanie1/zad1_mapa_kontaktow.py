@@ -25,6 +25,20 @@ def oblicz_macierz_odleglosci(ca):
 
     return macierz_odleglosci
 
+def oblicz_mape_kontaktow(macierz_odleglosci, prog = 8.0):
+
+    n = macierz_odleglosci.shape[0]
+    mapa_kontaktow = np.zeros((n, n), dtype=int)
+
+    for i in range(n):
+        for j in range(n):
+            if macierz_odleglosci[i, j] <= prog:
+                mapa_kontaktow[i, j] = 1
+            else:
+                mapa_kontaktow[i, j] = 0
+
+    return mapa_kontaktow
+
 def main():
 
     plik_pdb = sys.argv[1]
@@ -38,6 +52,10 @@ def main():
     ca = wyciagnij_ca(struktura)
     liczba_ca = len(ca)
     print(f"Liczba atomow CA: {liczba_ca} ")
+
+    macierz_odleglosci = oblicz_macierz_odleglosci(ca)
+    mapa_kontaktow = oblicz_mape_kontaktow(macierz_odleglosci)
+    print(f"Liczba znalezionych kontaktow: {np.sum(mapa_kontaktow)}")
 
 if __name__ == "__main__":
     main()
