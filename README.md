@@ -33,6 +33,40 @@ Mapa kontaktów jest macierzą binarną o wymiarach 444 x 444, gdzie punkt oznac
 * **Linie równoległe i prostopadłe do przekątnej** wskazują na obecność równoległych i antyrównoległych beta-harmonijek.
 * **Punkty oddalone od przekątnej** reprezentują kontakty dalekiego zasięgu pomiędzy resztami odległymi w sekwencji, które zbliżyły się do siebie w wyniku zwinięcia struktury trzeciorzędowej lub oddziaływań między łańcuchami kompleksu `4YWO`.
 
+## Zadanie 2 - Wykres Ramachandrana
+
+### Opis
+
+Zadanie składa się ze skryptu operującego na strukturze białka 4YWO (4YWO.pdb):
+* `wykres_ramachandrana.py` – wczytuje strukturę z pliku PDB z wykorzystaniem pakietu Biopython, wyodrębnia standardowe reszty aminokwasowe należące do łańcucha A, sprawdza obecność wymaganych atomów szkieletu polipeptydowego (N, CA, C), oblicza kąty dwuścienne phi (φ) i psi (ψ) dla kolejnych reszt za pomocą funkcji calc_dihedral, przelicza uzyskane wartości z radianów na stopnie oraz generuje wykres punktowy Ramachandrana.
+
+### Instalacja i wymagania
+Do uruchomienia skryptu wymagany jest Python 3 oraz pakiety `biopython` i `matplotlib`:
+```bash
+pip install biopython matplotlib
+```
+W katalogu ze skryptem musi znajdować się plik ze strukturą białka (np. `4YWO.pdb`).
+
+### Przykład użycia
+* Dane wejściowe: `4YWO.pdb`
+* Oczekiwany wynik: wykres Ramachandrana wyświetlony w osobnym oknie oraz przykładowe wartości kątów dla pierwszych 10 reszt, dla których obliczono oba kąty
+Uruchomienie z głownego katalogu repozytorium:
+```bash
+python3 zadanie2/wykres_ramachandrana.py
+```
+
+### Wizualizacja i interpretacja wyników
+Wygenerowany wykres Ramachandrana dla struktury 4YWO.pdb (łańcuch A, 442 obliczone pary kątów φ i ψ).
+![Wykres Ramachandrana 4YWO](zadanie2/wykres_ramachandrana.png)
+
+Wykres Ramachandrana przedstawia zależność między kątami dwuściennymi phi (φ) i psi (ψ) szkieletu polipeptydowego:
+
+* **Oś X (phi, φ)** – przedstawia kąt obrotu wokół wiązania między atomami N i Cα.
+* **Oś Y (psi, ψ)** – przedstawia kąt obrotu wokół wiązania między atomami Cα i C.
+* **Skupiska punktów** – wskazują na preferowane wartości kątów φ i ψ, charakterystyczne dla określonych konformacji łańcucha polipeptydowego, m.in. alfa-helis i beta-kartek.
+* **Punkty poza głównymi skupiskami** – odpowiadają mniej typowym konformacjom reszt aminokwasowych.
+
+Zakres obu osi wynosi od −180° do 180°. Każdy punkt na wykresie odpowiada jednej reszcie aminokwasowej, dla której udało się obliczyć oba kąty.
 
 ## Zadanie 3 – Reprezentacja gruboziarnista i odbudowa struktury RNA
 
